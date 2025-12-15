@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concrete Mix Design</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="start.css" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/ac42c3b1f7.js" crossorigin="anonymous"></script>
+    <script src="/index.js"></script>
+</head>
+
+<body>
+    <div class="container-fluid">
+        <h1 style="text-align: center;"><strong>Concrete Mix Design</strong></h1>
+        <div style="text-align: center;">
+            <label>For Reinforced Cement Concrete</label>
+        </div>
+        <div id="error-alert" class="alert alert-danger" style="display: none;"></div>
+        <div class="cards-wrapper">
+            <div class="form-group card card-cement">
+                <label for="s_c_grade" class="s_label text-black">Cement Grade<p style="color: red; display: inline;">*
+                    </p></label>
+                <select name="c_grade" id="s_c_grade">
+                    <option value="" disabled selected hidden></option>
+                    <option value="33">33 GRADE</option>
+                    <option value="43">43 GRADE</option>
+                    <option value="53">53 GRADE</option>
+                </select>
+                <label class="label-with-tooltip" data-tooltip="Generally between 3.1 and 3.16" for="cement_sg">Cement
+                    Specific Gravity<p style="color: red; display: inline;">*</p></label>
+                <input id="cement_sg" name="cement_sg" type="text" placeholder="Enter specific gravity of cement">
+                <label for="s_conc_grade" class="s_label">Concrete Grade</label>
+                <select name="conc_grade" id="s_conc_grade">
+                    <option value="" disabled selected hidden></option>
+                    <option value="10">M10</option>
+                    <option value="15">M15</option>
+                    <option value="20">M20</option>
+                    <option value="25">M25</option>
+                    <option value="30">M30</option>
+                    <option value="35">M35</option>
+                    <option value="40">M40</option>
+                    <option value="45">M45</option>
+                    <option value="50">M50</option>
+                    <option value="55">M55</option>
+                    <option value="60">M60</option>
+                    <option value="65">M65</option>
+                    <option value="70">M70</option>
+                    <option value="75">M75</option>
+                    <option value="80">M80</option>
+                </select>
+                <label for="s_exp" class="s_label">Exposure Conditions<p style="color: red; display: inline;">*</p>
+                </label>
+                <select name="exp" id="s_exp">
+                    <option value="" disabled selected hidden></option>
+                    <option value="mild">Mild</option>
+                    <option value="moderate">Moderate</option>
+                    <option value="severe">Severe</option>
+                    <option value="very severe">Very Severe</option>
+                    <option value="extreme">Extreme</option>
+                </select>
+                <label for="slump" class="label-with-tooltip" data-tooltip="Determined by the slump test">Slump Required
+                    <p style="color: red; display: inline;">*</p>
+                </label>
+                <input id="slump" name='slump' type="text" placeholder="in mm">
+            </div>
+            <div class="form-group card card-sand">
+                <label for="s_z_s" name="s_label">Zone of Sand<p style="color: red; display: inline;">*</p></label>
+                <select name="zone" id="s_z_s">
+                    <option value="" disabled selected hidden></option>
+                    <option value="1">Zone I</option>
+                    <option value="2">Zone II</option>
+                    <option value="3">Zone III</option>
+                    <option value="4">Zone VI</option>
+                </select>
+                <label for="fa_sg" class="label-with-tooltip" data-tooltip="Generally ranges from 2.3 to 2.7">Fine
+                    Aggregate Specific Gravity<p style="color: red; display: inline;">*</p></label>
+                <input id="fa_sg" name="fa_sg" type="text" placeholder="Enter specific gravity of FA">
+                <label for="fa_wa" class="label-with-tooltip" data-tooltip="Range from (0.3%) to (2.5%)">Fine Aggregate
+                    Water Absorption<p style="color: red; display: inline;">*</p></label>
+                <input id="fa_wa" name="fa_wa" type="text" placeholder="%">
+                <label>Method of concrete placing<p style="color: red; display: inline;">*</p></label>
+                <select name="placing" id="placing">
+                    <option value="" disabled selected hidden></option>
+                    <option value="none">Chute (Non pumpable)</option>
+                    <option value="pumping">Pumping</option>
+                </select>
+                <label class="label-with-tooltip" data-tooltip="Typically ranges from 3% to 8%" for="fa_mc">Fine
+                    aggregate moisture content<p style="color: red; display: inline;">*</p></label>
+                <input name="fa_mc" id="fa_mc" placeholder="%">
+            </div>
+            <div class="form-group card card-agg">
+                <label for="s_msa" class="s_label">Maximum Aggregate Size<p style="color: red; display: inline;">*</p>
+                </label>
+                <select name="msa" id="s_msa">
+                    <option value="" disabled selected hidden></option>
+                    <option value="10">10 MSA</option>
+                    <option value="20">20 MSA</option>
+                    <option value="40">40 MSA</option>
+                </select>
+                <label for="ca_sg" class="label-with-tooltip" data-tooltip="Typically ranging from 2.5 to 3.0">Coarse
+                    Aggregate Specific Gravity<p style="color: red; display: inline;">*</p></label>
+                <input id="ca_sg" name="ca_sg" type="text" placeholder="Enter specific gravity of CA">
+                <label for="ca_wa" class="label-with-tooltip" data-tooltip="Typically between 0.1% and 2%">Coarse
+                    Aggregate Water Absorption<p style="color: red; display: inline;">*</p></label>
+                <input id="ca_wa" name="ca_wa" type="text" placeholder="%">
+                <label class="label-with-tooltip" data-tooltip="Typically ranges from 3% to 8%">Coarse aggregate
+                    moisture content<p style="color: red; display: inline;">*</p></label>
+                <input name="ca_mc" id="ca_mc" placeholder="%">
+                <label for="a_oth" name="s_label">Type of Aggregate<p style="color: red; display: inline;">*</p></label>
+                <select name="a_oth" id="agg">
+                    <option value="" disabled selected hidden></option>
+                    <option value="cag">Crushed angular aggregate</option>
+                    <option value="sag">Sub Angular Aggregate</option>
+                    <option value="gr">Gravel with some crushed particles</option>
+                    <option value="r-gr">Rounded gravel</option>
+                </select>
+            </div>
+            <div>
+                <div class="form-group card card-water">
+                    <label for="wc" class="label-with-tooltip" data-tooltip="(weight of water:weight of cement)">
+                        Water Cement Ratio
+                    </label>
+                    <button type="button" id="wc-toggle" class="btn btn-outline-primary wc-toggle-btn">
+                        <i class="fas fa-edit"></i> Set Maximum Water Cement Ratio
+                    </button>
+                    <div id="wc-input-container" style="display: none;">
+                        <input type="text" id="wc" name="wc" placeholder="Leave empty for auto calculation"
+                            class="form-control">
+                        <p style="color: red; font-weight: bold; margin-top: 10px;">
+                            <strong>NOTE: </strong>This helps you to restrict water content being used but,
+                            may not be totally same as it includes corrections based on elements present
+                        </p>
+                    </div>
+                </div>
+                <div class="form-group card card-mineral-admixture">
+                    <label for="min">Mineral Admixture<p style="color: red; display: inline;">*</p></label>
+                    <select name="min" id="min" onchange="toggleMineralAdmixture()">
+                        <option value="" disabled selected hidden></option>
+                        <option value="Fly Ash Content">Fly Ash</option>
+                        <option value="GGBS Content">GGBS</option>
+                        <option value="-">None</option>
+                    </select>
+                    <label>% of cement content</label>
+                    <input name="min_red" id="min_red" placeholder="%">
+                    <label>Volume of Mineral Admixture(By percent of cementious mass)</label>
+                    <input name="min_cont" id="min_cont">
+                    <label>Mineral admixture specific gravity</label>
+                    <input name="min_sg" id="min_sg">
+                </div>
+            </div>
+            <div class="form-group card card-chemical-admixture">
+                <label for="chem">Chemical Admixture<p style="color: red; display: inline;">*</p></label>
+                <select name="chem" id="chem" onchange="toggleChemicalAdmixture()">
+                    <option value="" disabled selected hidden></option>
+                    <option value="Super Plasticizer Content">Super Plasticizer-(Normal)</option>
+                    <option value="Super Plasticizer Content">Super Plasticizer (PCE)</option>
+                    <option value="Super Plasticizer Content">Super Plasticizer-Normal(PCE)</option>
+                    <option value="-">None</option>
+                </select>
+                <label>% Water Reduction due to Chemical Admixture</label>
+                <input name="chem_red" id="chem_red" placeholder="%">
+                <label>Volume of chemical Admixture(By percent of cementious mass)</label>
+                <input type="text" name="chem_cont" id="chem_cont">
+                <label>Chemical admixture specific gravity</label>
+                <input name="chem_sg" id="chem_sg">
+            </div>
+        </div>
+        <button type="button" class="btn btn-dark btn-primary btn-center" onclick="calculateMixDesign()">
+            <span class="text">Design</span>
+        </button>
+        <div id="results-section" style="display: none;" class="results-container">
+            <h1 style="text-align: center;"><strong>MIX DESIGN RESULTS</strong></h1>
+            <div class="container">
+                <div class="details">
+                    <table id="results-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Quantity</th>
+                                <th>Units</th>
+                                <th>Ratio</th>
+                            </tr>
+                        </thead>
+                        <tbody id="results-body" style="font-weight: bold;">
+                        </tbody>
+                    </table>
+                </div>
+                <button class="btn btn-dark btn-center" onclick="printResults()">Print</button>
+            </div>
+        </div>
+    </div>
+    <div class="website-intro">
+        <div class="intro-content">
+            <h2>🎯 Perfect Concrete Mix Design - Made Simple!</h2>
+            <div class="intro-grid">
+                <div class="intro-card">
+                    <h3>🔄 What is Concrete Mix Design?</h3>
+                    <p>Think of it like a <strong>recipe for concrete</strong> - we calculate the exact amounts of
+                        cement, sand, gravel, and water needed to create strong, durable concrete for your
+                        construction projects!</p>
+                </div>
+                <div class="intro-card">
+                    <h3>🏗️ Why It Matters for RCC?</h3>
+                    <p>Reinforced Cement Concrete (RCC) needs <strong>perfect proportions</strong> to ensure
+                        buildings, bridges, and structures stand strong for decades. Too much water = weak concrete.
+                        Wrong ratios = costly failures.</p>
+                </div>
+                <div class="intro-card">
+                    <h3>⚡ How Our Calculator Helps</h3>
+                    <p>No complex math needed! Just enter your requirements, and our smart calculator does the heavy
+                        lifting using <strong>IS 10262:2019 standards</strong> - the same guidelines used by
+                        professional engineers.</p>
+                </div>
+                <div class="intro-card">
+                    <h3>🎓 For Civil Engineers & Students</h3>
+                    <p>Skip manual calculations and focus on design. Our tool handles the complex interpolations,
+                        corrections, and standard compliance automatically.</p>
+                </div>
+            </div>
+            <div class="quick-guide">
+                <h4>🚀 Quick Start Guide:</h4>
+                <ol>
+                    <li><strong>Choose your materials</strong> (cement grade, aggregate types)</li>
+                    <li><strong>Set your requirements</strong> (concrete strength, exposure conditions)</li>
+                    <li><strong>Click "Design"</strong> - Get instant mix proportions!</li>
+                    <li><strong>Use the results</strong> to order materials and start construction</li>
+                </ol>
+            </div>
+            <div class="pro-tips">
+                <h4>💡 Pro Tips for Better Results:</h4>
+                <ul>
+                    <li><strong>Slump Value:</strong> Higher = more workable concrete (50-100mm for most RCC work)
+                    </li>
+                    <li><strong>Exposure Conditions:</strong> Choose based on where concrete will be used (coastal,
+                        industrial, normal areas)</li>
+                    <li><strong>Water-Cement Ratio:</strong> Lower = stronger concrete (0.4-0.6 typical range)</li>
+                    <li><strong>Specific Gravity:</strong> Ask your material supplier for accurate values</li>
+                </ul>
+            </div>
+            <div class="confidence-banner">
+                <p>✅ Based on Indian Standard IS 10262:2019 • Continuously updated for accuracy</p>
+            </div>
+        </div>
+    </div>
+    <div class="about">
+        <div class="about-content">
+            <img src="AVS.jpeg" alt="AVS Photo">
+            <p>🖂 <a href="mailto:av23ceb0b47@student.nitw.ac.in">av23ceb0b47@student.nitw.ac.in</a></p>
+            <p><i class="fa-brands fa-linkedin"></i> <a
+                    href="https://www.linkedin.com/in/amabti-venkata-siva-sai-teja-47650432b" target="_blank">Ambati
+                    Venkata Siva Sai Teja</a></p>
+            <p><i class="fa-brands fa-instagram"></i><a
+                    href="https://www.instagram.com/avs_saiteja_10?igsh=ZWNvb25jOXRreHF2">avs_saiteja_10</a></p>
+        </div>
+    </div>
+</body>
